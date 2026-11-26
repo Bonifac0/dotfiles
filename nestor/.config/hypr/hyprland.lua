@@ -1,8 +1,9 @@
 -- Main entry point
 
-require("autostart")
-require("common")
-require("appearance")
-require("animations")
-require("keybinds")
-require("rules")
+require("modules.autostart")
+require("modules.common")
+require("modules.appearance")
+require("modules.animations")
+require("modules.keybinds")
+require("modules.rules")
+require("modules.monitors")
