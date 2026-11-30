@@ -1,0 +1,6 @@
+[config]
+
+# Sleepy Shell: the bar's colours, from the same palette as your other templates (added by its installer)
+[templates.sleepyshell]
+input_path = "~/.config/quickshell/templates/quickshell/colors.json"
+output_path = "~/.local/state/quickshell/colors.json"
