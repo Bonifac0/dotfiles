@@ -200,7 +200,7 @@ FloatingWindow {
     // the bar up, and the pages take the room while it is away
     readonly property real fullPageH: page.implicitHeight + applyBar.collapsed
     implicitHeight: fullPageH + pad * 2
-    minimumSize: Qt.size(sideW + pageW + pad * 3, fullPageH + pad * 2)
+    minimumSize: Qt.size(sideW + pageW + pad * 3, Math.min(360, fullPageH + pad * 2))
 
     // the bar previews the staged settings only while this window is visible
     Binding {
@@ -339,26 +339,8 @@ FloatingWindow {
         height: parent.height
         color: Theme.container
 
-        // the open tab's highlight, sliding between entries
-        Rectangle {
-            visible: root.currentEntry !== null
-            x: entries.x
-            y: root.currentEntry ? entries.y + root.currentEntry.y : 0
-            width: entries.width
-            height: root.currentEntry ? root.currentEntry.height : 0
-            radius: Theme.radiusMd
-            color: Theme.accent
-            Behavior on y {
-                enabled: root.slidePill
-                NumberAnimation {
-                    duration: 200
-                    easing.type: Easing.OutCubic
-                }
-            }
-        }
-
         ColumnLayout {
-            id: entries
+            id: sideTop
             x: root.pad / 2
             y: root.pad
             width: side.width - root.pad
@@ -393,6 +375,41 @@ FloatingWindow {
                 noMatch: root.noMatches
                 onJump: root.jumpToFound()
             }
+        }
+
+        Flickable {
+            id: sideFlick
+            x: root.pad / 2
+            y: sideTop.y + sideTop.height
+            width: side.width - root.pad
+            height: Math.max(0, (linkNote.visible ? linkNote.y - 6 : openToml.y - 6) - y)
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            contentWidth: width
+            contentHeight: entries.implicitHeight
+
+            // the open tab's highlight, sliding between entries
+            Rectangle {
+                visible: root.currentEntry !== null
+                x: entries.x
+                y: root.currentEntry ? entries.y + root.currentEntry.y : 0
+                width: entries.width
+                height: root.currentEntry ? root.currentEntry.height : 0
+                radius: Theme.radiusMd
+                color: Theme.accent
+                Behavior on y {
+                    enabled: root.slidePill
+                    NumberAnimation {
+                        duration: 200
+                        easing.type: Easing.OutCubic
+                    }
+                }
+            }
+
+            ColumnLayout {
+                id: entries
+                width: sideFlick.width
+                spacing: 4
 
             Repeater {
                 model: root.pages
@@ -568,11 +585,13 @@ FloatingWindow {
                 }
             }
         }
+        }
     }
 
     // while the window is not linked to the bar (the bar is not running, or its socket is not up yet), a quiet line above the switch says
     // what that means; BarLink retries every 2 s, so it goes by itself once the bar answers
     Text {
+        id: linkNote
         objectName: "linkNote"
         visible: !Settings.linked
         x: root.pad / 2 + 10
@@ -666,7 +685,7 @@ FloatingWindow {
         x: side.width + root.pad
         y: root.pad
         width: Math.max(root.pageW, root.width - side.width - root.pad * 2)
-        height: Math.max(implicitHeight, root.height - root.pad * 2)
+        height: root.height - root.pad * 2
         spacing: 10
 
         // page title row
@@ -713,17 +732,29 @@ FloatingWindow {
 
         // pages; held at the tallest page's height so the window keeps one size (the stack alone
         // follows the current page, and Hyprland then moved the resized window). A new page fades
-        // and slides in.
-        StackLayout {
-            id: stack
+        // and slides in; when the window is shorter than the page, it scrolls.
+        Flickable {
+            id: pageFlick
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.preferredHeight: Math.max(...root.pages.map(p => p.implicitHeight))
-            currentIndex: root.tabIndex
-            transform: Translate {
-                id: slide
-            }
-            onCurrentIndexChanged: enter.restart()
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            contentWidth: width
+            contentHeight: root.current ? root.current.implicitHeight : 0
+
+            StackLayout {
+                id: stack
+                width: pageFlick.width
+                height: Math.max(pageFlick.height, pageFlick.contentHeight)
+                currentIndex: root.tabIndex
+                transform: Translate {
+                    id: slide
+                }
+                onCurrentIndexChanged: {
+                    pageFlick.contentY = 0;
+                    enter.restart();
+                }
 
             ParallelAnimation {
                 id: enter
@@ -829,6 +860,7 @@ FloatingWindow {
                 picker: picker
                 tooltip: tooltip
                 query: root.query
+            }
             }
         }
 
