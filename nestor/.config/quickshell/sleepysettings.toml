@@ -82,8 +82,11 @@ leftPadding = 6
 # The centre island: the clock and the control centre.
 [centre-island]
 # ---- Clock ----
-# Clock text size, in pixels. Range 13 to 26. Default: 20.
-clockSize = 15
+# Clock text size, in pixels. Range 13 to 36. Default: 20.
+clockSize = 17
+
+# Include the date in the clock time line. Default: false.
+clockIncludeDate = true
 
 # Show the date under the clock. Default: true.
 showDate = false
@@ -135,7 +138,7 @@ clockFont = "JetBrainsMono Nerd Font"
 clockFormat = "HH:mm:ss"
 
 # The date's format, a Qt format string such as ddd d MMM. Default: "ddd d MMM".
-dateFormat = "yyyy-MM-dd"
+dateFormat = "ddd d MMM"
 
 # How long the control centre stays open after the pointer leaves, in milliseconds. Range 100 to 1500. Default: 350.
 hoverCloseMs = 350

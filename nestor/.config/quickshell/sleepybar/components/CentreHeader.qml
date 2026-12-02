@@ -39,12 +39,12 @@ Row {
     Item {
         id: clockBox
         width: Math.ceil(clockCol.implicitWidth) + 24
-        height: root.closedH - 2
+        height: root.closedH
 
         Column {
             id: clockCol
             x: Math.round((parent.width - width) / 2)
-            y: Math.round((parent.height - height) / 2)
+            y: Math.max(2, Math.round((Theme.buttonHeight - height) / 2))
             spacing: -1
 
             // the clock, in the lock screen clock's font and weight

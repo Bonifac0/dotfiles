@@ -10,9 +10,9 @@
 //      panel body), sideDepth (the deeper side column), uneven (a middle column hangs deeper than the sides), stepped
 //      (Settings.centreStep with a widget beside the clock), pad, barH, radius, stepFillet, stepCorner
 function sizes(m) {
-    // Closed, the island fits a two-line header (clock and date, 5 px above and below). Stepped, the clock part
+    // Closed, the island fits a two-line header (clock and date, 2 px above and below). Stepped, the clock part
     // reaches at least stepCorner + stepFillet below the sides, so the step has room for its corners and fillets.
-    const startH = Math.max(m.barH, Math.ceil(m.clockH) + 10, m.stepped ? m.barH + m.stepCorner + m.stepFillet : 0);
+    const startH = Math.max(m.barH, Math.ceil(m.clockH) + 4, m.stepped ? m.barH + m.stepCorner + m.stepFillet : 0);
     const fullW = Math.max(m.headerW + 2 * m.radius, m.bodyW + 2 * m.pad);
     // the body starts 4 px under the closed header
     const fullH = startH + 4 + m.bodyH + m.pad;

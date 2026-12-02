@@ -55,6 +55,11 @@ TabPage {
             tags: "clock"
         }
         SwitchRow {
+            label: "Include date in time"
+            key: "clockIncludeDate"
+            tags: "clock date inline"
+        }
+        SwitchRow {
             label: "Date under the clock"
             key: "showDate"
         }
@@ -204,8 +209,8 @@ TabPage {
             label: "Clock date format"
             key: "dateFormat"
             picker: tab.picker
-            enabled: Settings.get("showDate")
-            info: "How the date under the clock reads. Custom… takes a Qt date format, e.g. ddd d MMM, or dddd for the full weekday. Used while the date under the clock is on."
+            enabled: Settings.get("showDate") || Settings.get("clockIncludeDate")
+            info: "How the date reads. Custom… takes a Qt date format, e.g. ddd d MMM, or dddd for the full weekday. Used while Include date in time or Date under the clock is on."
             tags: "clock date"
             options: [["ddd d MMM", "Short"], ["dddd d MMMM", "Long"], ["d MMM yyyy", "With year"], ["yyyy-MM-dd", "Numbers"]].map(p => ({
                         value: p[0],

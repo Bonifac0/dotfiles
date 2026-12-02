@@ -82,8 +82,11 @@ leftPadding = 6
 # The centre island: the clock and the control centre.
 [centre-island]
 # ---- Clock ----
-# Clock text size, in pixels. Range 13 to 26. Default: 20.
+# Clock text size, in pixels. Range 13 to 36. Default: 20.
 clockSize = 20
+
+# Include the date in the clock time line. Default: false.
+clockIncludeDate = false
 
 # Show the date under the clock. Default: true.
 showDate = true

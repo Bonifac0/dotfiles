@@ -37,7 +37,7 @@ var LAYOUT = [
         { title: "Workspaces", keys: ["workspaces", "workspaceShape"] },
         { title: "Advanced", keys: ["workspaceWave", "leftPadding"] }] },
     { tab: "centre", section: "centre-island", cards: [
-        { title: "Clock", keys: ["clockSize", "showDate"] },
+        { title: "Clock", keys: ["clockSize", "clockIncludeDate", "showDate"] },
         { title: "Next to the clock", keys: ["centreSysinfo", "centreAudio", "centreLeft"] },
         { title: "Shape", keys: ["centreStep", "centreUneven"] },
         { title: "Control centre", keys: ["hoverOpen", "tilesOrder", "tilesHidden", "toolsOrder", "toolsHidden", "customTools", "toolOverrides"] },
@@ -108,6 +108,7 @@ var DOCS = {
     clockFont: "The clock's typeface (an installed font family).",
     clockSize: "Clock text size, in pixels.",
     clockFormat: "The clock's time format, a Qt format string such as HH:mm (HH:mm:ss shows seconds).",
+    clockIncludeDate: "Include the date in the clock time line.",
     showDate: "Show the date under the clock.",
     dateFormat: "The date's format, a Qt format string such as ddd d MMM.",
     centreSysinfo: "Show the CPU and memory readout in the centre island.",

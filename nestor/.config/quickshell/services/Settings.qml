@@ -102,8 +102,9 @@ Singleton {
             leftPadding: { tab: "left", def: 6, min: 0, max: 16, spin: true },
             // centre island
             clockFont: { tab: "centre", def: "IBM 3270" },
-            clockSize: { tab: "centre", def: 20, min: 13, max: 26, spin: true },
+            clockSize: { tab: "centre", def: 20, min: 13, max: 36, spin: true },
             clockFormat: { tab: "centre", def: "HH:mm" },
+            clockIncludeDate: { tab: "centre", def: false },
             showDate: { tab: "centre", def: true },
             dateFormat: { tab: "centre", def: "ddd d MMM" },
             centreSysinfo: { tab: "centre", def: true },
@@ -316,6 +317,7 @@ Singleton {
     readonly property string clockFormat: live("clockFormat")
     readonly property string clockFont: live("clockFont")
     readonly property int clockSize: live("clockSize")
+    readonly property bool clockIncludeDate: live("clockIncludeDate")
     readonly property bool showDate: live("showDate")
     readonly property bool centreSysinfo: live("centreSysinfo")
     readonly property bool centreAudio: live("centreAudio")
@@ -1355,6 +1357,7 @@ Singleton {
             property string clockFormat: root.schema.clockFormat.def
             property string clockFont: root.schema.clockFont.def
             property int clockSize: root.schema.clockSize.def
+            property bool clockIncludeDate: root.schema.clockIncludeDate.def
             property bool showDate: root.schema.showDate.def
             property bool centreSysinfo: root.schema.centreSysinfo.def
             property bool centreAudio: root.schema.centreAudio.def

@@ -20,8 +20,10 @@ GrowingIsland {
     name: "clock"
 
     // ---- the island: clock and date (Centre island tab, Clock) ----
-    // big clock in its own font, the date under it
-    title: Qt.formatDateTime(clock.date, Settings.clockFormat)
+    // big clock in its own font, with optional inline date and/or date under it
+    title: Settings.clockIncludeDate
+        ? Qt.formatDateTime(clock.date, Settings.clockFormat) + " " + Qt.formatDateTime(clock.date, Settings.dateFormat)
+        : Qt.formatDateTime(clock.date, Settings.clockFormat)
     titleFont: Settings.clockFont
     titleSize: Settings.clockSize
     subtitle: Settings.showDate ? Qt.formatDateTime(clock.date, Settings.dateFormat) : ""
