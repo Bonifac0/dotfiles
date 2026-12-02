@@ -455,7 +455,7 @@ RowLayout {
                         root.centre.open = false;
                         Popouts.toggle("calendar"); // the month popup (CalendarPopup); khal is its backend
                     },
-                    mixer: () => root.run("pwvucontrol"),
+                    mixer: () => root.run("pavucontrol"),
                     palette: () => root.theme(["--palette"]),
                     // the Keybinds window (sleepykeys.qml, its own instance), also on SUPER + /
                     keybinds: () => {

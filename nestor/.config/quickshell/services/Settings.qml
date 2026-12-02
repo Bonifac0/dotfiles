@@ -484,7 +484,7 @@ Singleton {
             wallpaper: ["python3", "magick", "matugen", "awww"],
             picker: ["hyprpicker"],
             calendar: ["khal"],
-            mixer: ["pwvucontrol"],
+            mixer: ["pavucontrol"],
             palette: ["python3", "magick", "matugen", "awww"],
             settings: []
         })

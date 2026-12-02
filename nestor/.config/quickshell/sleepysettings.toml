@@ -147,7 +147,7 @@ hoverCloseMs = 350
 [right-island]
 # ---- Widgets ----
 # Order of the right island's widgets, comma-separated names. Default: "updates,network,bluetooth,privacy,notifications,clipboard,tray".
-rightOrder = "updates,network,bluetooth,privacy,notifications,clipboard,tray"
+rightOrder = "capslock,updates,network,bluetooth,battery,privacy,notifications,recording,clipboard,keys,clicks,tray"
 
 # Right-island widgets that are switched off, comma-separated names. Default: "".
 rightHidden = "tray,battery,capslock,updates,bluetooth"

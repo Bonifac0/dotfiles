@@ -27,7 +27,7 @@ Singleton {
     // through the desktop's opener): they are the user's own apps, not dependencies. Probed so a tool can grey out, but the message is
     // "Not found: <command>" and there is no install hint. Every command a custom tool runs or the editor of programs.lua names (`extra`)
     // is one too.
-    readonly property var apps: ["walker", "pwvucontrol", "hyprpicker", "kitty", "xdg-open", "ikhal"]
+    readonly property var apps: ["walker", "pavucontrol", "hyprpicker", "kitty", "xdg-open", "ikhal"]
     property var extra: []
     // the terminal of the Apps tab is a setting (defaultTerminal): an app like the others, probed too
     readonly property string terminal: Settings.defaultTerminal
