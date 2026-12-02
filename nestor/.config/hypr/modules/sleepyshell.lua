@@ -18,6 +18,7 @@ end
 
 -- keys of the shell (a key your config already bound was left out)
 hl.bind("SUPER + ESCAPE", hl.dsp.event("sleepyshell:toggle:session")) -- the session menu
+hl.bind("SUPER + B", hl.dsp.event("sleepyshell:toggle:clock")) -- the top menu (centre island)
 
 -- the keybinds you add in Sleepysettings (Keybinds tab)
 hl.bind("SUPER + slash", hl.dsp.event("sleepyshell:keybinds"))
