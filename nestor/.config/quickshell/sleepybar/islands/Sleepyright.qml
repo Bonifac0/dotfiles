@@ -35,6 +35,7 @@ SideIsland {
     // ---- the widgets by name; a Loader below instantiates the ones `names` lists ----
     readonly property var widgetComponents: ({
             capslock: capslockC,
+            layout: layoutC,
             updates: updatesC,
             network: networkC,
             bluetooth: bluetoothC,
@@ -51,6 +52,10 @@ SideIsland {
     Component {
         id: capslockC
         CapsIndicator {}
+    }
+    Component {
+        id: layoutC
+        LayoutIndicator {}
     }
     Component {
         id: updatesC
