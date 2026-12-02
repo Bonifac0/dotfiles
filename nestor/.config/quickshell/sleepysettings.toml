@@ -34,13 +34,13 @@ iconSize = 16
 
 # ---- Look ----
 # How opaque the islands are (1 is solid). Range 0.2 to 1. Default: 0.55.
-barOpacity = 0.65
+barOpacity = 1
 
 # Blur behind see-through islands and windows, set in Hyprland: config (Hyprland's own value), off, light, medium or strong. Hyprland has one blur for everything. Default: "config".
 blurStrength = "config"
 
 # How round the corners are: sharp, default or round, or a number for the island corner radius in pixels. Default: "default".
-corners = "sharp"
+corners = "default"
 
 # ---- Islands ----
 # How long an island takes to open or close, in milliseconds (0 opens at once). Range 0 to 800. Default: 260.
@@ -51,7 +51,7 @@ islandEasing = "snappy"
 
 # ---- Popups and indicators ----
 # Show Caps Lock on or off in the clock island when it is pressed. Default: true.
-capsPeek = true
+capsPeek = false
 
 # How long the clock island shows the volume or Caps Lock after a change, in milliseconds. Range 500 to 3000. Default: 1200.
 peekMs = 1200
@@ -67,7 +67,7 @@ cardHover = "tilt"
 [left-island]
 # ---- Workspaces ----
 # Workspaces 1 to this number always have a dot. Range 1 to 10. Default: 5.
-workspaces = 5
+workspaces = 1
 
 # Shape of the workspace dots: circle, square, triangle or number, or any short text (a glyph) to draw on each dot. Default: "circle".
 workspaceShape = "number"
@@ -83,10 +83,10 @@ leftPadding = 6
 [centre-island]
 # ---- Clock ----
 # Clock text size, in pixels. Range 13 to 26. Default: 20.
-clockSize = 20
+clockSize = 15
 
 # Show the date under the clock. Default: true.
-showDate = true
+showDate = false
 
 # ---- Next to the clock ----
 # Show the CPU and memory readout in the centre island. Default: true.
@@ -100,14 +100,14 @@ centreLeft = "sysinfo"
 
 # ---- Shape ----
 # The closed clock island is stepped: the clock part reaches lower than the widgets beside it. Default: true.
-centreStep = true
+centreStep = false
 
 # The open control centre's middle column hangs lower than the two side columns. Default: true.
 centreUneven = true
 
 # ---- Control centre ----
 # Open the control centre when the pointer rests on the clock. Default: true.
-hoverOpen = true
+hoverOpen = false
 
 # Order of the control centre's quick-setting tiles, comma-separated names. Default: "wifi,bluetooth,dnd,awake,profile,night".
 tilesOrder = "wifi,bluetooth,dnd,awake,profile,night"
@@ -122,14 +122,14 @@ toolsOrder = "keybinds,wallpaper,picker,calendar,mixer,palette,settings,shuffle"
 toolsHidden = "picker,shuffle"
 
 # Tools you added, as JSON text: a list of { id, label, icon, kind, value, terminal }. Easier to edit in the settings window. Default: [].
-customTools = '[{"id":"cmwwia5j127","label":"Calc","icon":983276,"kind":"command","value":"tui_calculator","terminal":true}]'
+customTools = []
 
 # Labels and icons you gave built-in tools, as JSON text. Easier to edit in the settings window. Default: {}.
 toolOverrides = '{}'
 
 # ---- Advanced ----
 # The clock's typeface (an installed font family). Default: "IBM 3270".
-clockFont = "IBM 3270"
+clockFont = "JetBrainsMono Nerd Font"
 
 # The clock's time format, a Qt format string such as HH:mm (HH:mm:ss shows seconds). Default: "HH:mm".
 clockFormat = "HH:mm:ss"
@@ -147,7 +147,7 @@ hoverCloseMs = 350
 rightOrder = "updates,network,bluetooth,privacy,notifications,clipboard,tray"
 
 # Right-island widgets that are switched off, comma-separated names. Default: "".
-rightHidden = "tray,battery,capslock,updates"
+rightHidden = "tray,battery,capslock,updates,bluetooth"
 
 # How a widget's dropdown meets its island: extend (the island widens so the panel hangs flush under it) or float (a separate card under the island). Default: "extend".
 dropdownFit = "extend"
@@ -363,11 +363,11 @@ criticalAction = "suspend"
 mainMonitor = "DP-1"
 
 # What the other monitors get: full, lean (workspaces and clock) or none. Default: "full".
-otherMonitors = "lean"
+otherMonitors = "full"
 
 # ---- Night light ----
 # Night light colour temperature in kelvin (lower is warmer). Range 2500 to 6500. Default: 4500.
-nightWarmth = 4000
+nightWarmth = 4500
 
 # Night light strength in percent. Range 0 to 100. Default: 100.
 nightStrength = 100
@@ -408,4 +408,4 @@ showUnavailableTabs = false
 [settings-window]
 # ---- Remembered by the settings window (no need to edit) ----
 # Tabs whose Advanced fold is left open, comma-separated tab keys. Default: "".
-advancedOpen = "left,theme,notifications,bar,centre,widgets,idle"
+advancedOpen = "left,theme,notifications,bar,centre,widgets,idle,apps"
