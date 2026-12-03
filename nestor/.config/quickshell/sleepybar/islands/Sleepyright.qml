@@ -38,6 +38,7 @@ SideIsland {
             layout: layoutC,
             updates: updatesC,
             network: networkC,
+            netspeed: netspeedC,
             bluetooth: bluetoothC,
             battery: batteryC,
             privacy: privacyC,
@@ -68,6 +69,10 @@ SideIsland {
         Network {
             bar: sleepyright.bar
         }
+    }
+    Component {
+        id: netspeedC
+        NetSpeedIndicator {}
     }
     Component {
         id: bluetoothC
