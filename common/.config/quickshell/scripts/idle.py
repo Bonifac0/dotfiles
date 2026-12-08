@@ -72,7 +72,7 @@ import tomllib
 from pathlib import Path
 
 SHELL_DIR = Path(__file__).resolve().parent.parent
-SETTINGS = Path(os.environ.get("SLEEPYSHELL_SETTINGS", SHELL_DIR / "sleepysettings.toml"))
+SETTINGS = Path(os.environ.get("SLEEPYSHELL_SETTINGS", Path.home() / ".config/sleepysettings.toml"))
 POWER_SUPPLY = Path(os.environ.get("SLEEPYSHELL_POWER_SUPPLY", "/sys/class/power_supply"))
 CONF = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "hypr" / "hypridle.conf"
 # the first line of every file this script writes: how it tells its own file from one the user wrote

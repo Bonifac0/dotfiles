@@ -28,7 +28,7 @@ Singleton {
     // "sleepysettings.toml" block at the end). settings.json is migrated once, then renamed settings.json.bak.
     // The file sits beside the shell's own files, wherever the repository was cloned (a fixed ~/.config/quickshell/sleepyshell path
     // would let an unpatched test copy reach the real file)
-    readonly property string path: Quickshell.shellDir + "/sleepysettings.toml"
+    readonly property string path: Quickshell.env("HOME") + "/.config/sleepysettings.toml"
     readonly property string legacyPath: Quickshell.shellDir + "/settings.json"   // the file before sleepysettings.toml (its name is not the new name with .json)
     // ---- END toml ----
     // The socket the settings window and the bar talk over (SettingsServer.qml lists the messages), one per copy

@@ -41,7 +41,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
-SETTINGS = Path(os.environ.get("THEME_SETTINGS") or Path(__file__).resolve().parent.parent / "sleepysettings.toml")
+SETTINGS = Path(os.environ.get("THEME_SETTINGS") or Path.home() / ".config/sleepysettings.toml")
 PRESETS = Path(__file__).resolve().parent.parent / "themes"
 MATUGEN_CONFIG = Path(os.environ.get("THEME_MATUGEN_CONFIG") or "~/.config/matugen/config.toml").expanduser()
 LAST = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "theme-last-source"
