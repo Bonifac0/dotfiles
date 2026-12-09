@@ -1,0 +1,4 @@
+-- Night light, written by the Quickshell bar (control centre tile, services/NightLight.qml) and
+-- loaded after decorations.lua by require("modules.nightlight") in hyprland.lua. Off: this
+-- comment only. On: one hl.config line setting decoration.screen_shader to
+-- ~/.config/hypr/shaders/nightlight.frag.
