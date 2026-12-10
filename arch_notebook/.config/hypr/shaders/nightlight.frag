@@ -9,7 +9,7 @@ in vec2 v_texcoord;
 uniform sampler2D tex;
 out vec4 fragColor;
 
-const vec3 tint = vec3(1.000, 0.810, 0.664);
+const vec3 tint = vec3(1.000, 0.856, 0.750);
 
 void main() {
     vec4 c = texture(tex, v_texcoord);

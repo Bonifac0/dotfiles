@@ -230,10 +230,13 @@ Singleton {
             // several monitors, read by services/MonitorPolicy.qml: the main one ("" = the first screen) and what the others get ("full", "lean" or "none")
             mainMonitor: { tab: "display", def: "" },
             otherMonitors: { tab: "display", def: "full" },
-            // night light, read by services/NightLight.qml in the shell (applied values only, never the staged ones): warmth in kelvin and
-            // strength in percent (the schedule, the place and the fade were removed, the night light is just a toggle)
+            // night light, read by services/NightLight.qml in the shell (applied values only, never the staged ones): mode ("off", "on", "schedule"),
+            // warmth in kelvin, strength in percent, and schedule start/end times (24-hour HH:MM)
+            nightMode: { tab: "display", def: "off" },
             nightWarmth: { tab: "display", def: 4500, min: 2500, max: 6500, step: 100 },
             nightStrength: { tab: "display", def: 100, min: 0, max: 100, step: 5 },
+            nightStart: { tab: "display", def: "21:00" },
+            nightEnd: { tab: "display", def: "06:00" },
             // <<< display additions
             // the tabs whose Advanced fold is left open, comma-separated tab keys (declutter pass); saved at once like the switch above
             advancedOpen: { tab: "window", def: "" }
@@ -404,8 +407,11 @@ Singleton {
     readonly property string mainMonitor: live("mainMonitor")
     readonly property string otherMonitors: live("otherMonitors")
     // night light: stored values, the shader is rewritten only for what was applied
+    readonly property string nightMode: stored("nightMode")
     readonly property int nightWarmth: stored("nightWarmth")
     readonly property int nightStrength: stored("nightStrength")
+    readonly property string nightStart: stored("nightStart")
+    readonly property string nightEnd: stored("nightEnd")
     // <<< display additions
     // the settings window's sidebar lists the tabs that cannot work here (Power without a battery,
     // a tab whose programs are missing) greyed out; off: it hides them (Sleepysettings). Set in the Config tab, applied like any key; the
@@ -1432,8 +1438,11 @@ Singleton {
             // >>> display additions (ss-display)
             property string mainMonitor: root.schema.mainMonitor.def
             property string otherMonitors: root.schema.otherMonitors.def
+            property string nightMode: root.schema.nightMode.def
             property int nightWarmth: root.schema.nightWarmth.def
             property int nightStrength: root.schema.nightStrength.def
+            property string nightStart: root.schema.nightStart.def
+            property string nightEnd: root.schema.nightEnd.def
             // <<< display additions
             property bool showUnavailableTabs: root.schema.showUnavailableTabs.def
             property string advancedOpen: root.schema.advancedOpen.def

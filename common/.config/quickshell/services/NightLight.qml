@@ -36,6 +36,9 @@ Singleton {
     readonly property bool on: text.split("\n").some(l => l.startsWith("hl.config(") && l.includes("screen_shader"))
 
     // ---- settings (applied values) ----
+    readonly property string mode: Settings.nightMode
+    readonly property string start: Settings.nightStart
+    readonly property string end: Settings.nightEnd
     readonly property int warmth: Settings.nightWarmth
     readonly property int strength: Settings.nightStrength
 
@@ -109,19 +112,71 @@ Singleton {
         root.text = root.header;
     }
 
-    // the tile: switches at once
-    function toggle() {
-        if (root.on)
-            root.applyOff();
-        else
-            root.applyOn();
+    function parseMinutes(hhmm) {
+        const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec((hhmm ?? "").trim());
+        if (!m)
+            return -1;
+        return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
     }
+
+    function inSchedule(now) {
+        const s = root.parseMinutes(root.start);
+        const e = root.parseMinutes(root.end);
+        if (s < 0 || e < 0 || s === e)
+            return false;
+        const cur = now.getHours() * 60 + now.getMinutes();
+        if (s < e)
+            return cur >= s && cur < e;
+        return cur >= s || cur < e;
+    }
+
+    function wantOn() {
+        if (root.mode === "on")
+            return true;
+        if (root.mode === "schedule")
+            return root.inSchedule(new Date());
+        return false;
+    }
+
+    function sync() {
+        if (!root.ready)
+            return;
+        if (root.wantOn()) {
+            if (!root.on)
+                root.applyOn();
+        } else if (root.on) {
+            root.applyOff();
+        }
+    }
+
+    // the tile: cycles off -> on -> schedule -> off
+    function cycle() {
+        const order = ["off", "on", "schedule"];
+        const i = order.indexOf(root.mode);
+        const next = order[(i + 1) % order.length];
+        Settings.setNow("nightMode", next);
+    }
+
+    function toggle() {
+        root.cycle();
+    }
+
+    onModeChanged: root.sync()
+    onStartChanged: root.sync()
+    onEndChanged: root.sync()
 
     // another warmth or strength while on: write it out
     readonly property string shaderKey: root.warmth + "," + root.strength
     onShaderKeyChanged: {
-        if (root.on)
+        if (root.wantOn())
             root.applyOn();
+    }
+
+    Timer {
+        interval: 15000
+        running: root.mode === "schedule" && root.ready
+        repeat: true
+        onTriggered: root.sync()
     }
 
     FileView {
@@ -135,8 +190,12 @@ Singleton {
         onLoaded: {
             root.text = text();
             root.ready = true;
+            root.sync();
         }
-        onLoadFailed: root.ready = true
+        onLoadFailed: {
+            root.ready = true;
+            root.sync();
+        }
     }
 
     // written before the lua file, and synchronously, so it is complete when Hyprland reloads

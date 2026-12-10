@@ -355,11 +355,20 @@ mainMonitor = ""
 otherMonitors = "full"
 
 # ---- Night light ----
+# Night light mode: off, on or schedule (active between nightStart and nightEnd). Default: "off".
+nightMode = "off"
+
 # Night light colour temperature in kelvin (lower is warmer). Range 2500 to 6500. Default: 4500.
 nightWarmth = 4500
 
 # Night light strength in percent. Range 0 to 100. Default: 100.
 nightStrength = 100
+
+# Time when scheduled night light turns on (24-hour HH:MM). Default: "21:00".
+nightStart = "21:00"
+
+# Time when scheduled night light turns off (24-hour HH:MM). Default: "06:00".
+nightEnd = "06:00"
 
 [keybinds]
 # ---- Descriptions ----

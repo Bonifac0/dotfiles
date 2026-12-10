@@ -69,7 +69,7 @@ var LAYOUT = [
         { title: "Advanced", keys: ["criticalPct", "criticalAction"] }] },
     { tab: "display", section: "display", cards: [
         { title: "Several monitors", keys: ["mainMonitor", "otherMonitors"] },
-        { title: "Night light", keys: ["nightWarmth", "nightStrength"] }] },
+        { title: "Night light", keys: ["nightMode", "nightWarmth", "nightStrength", "nightStart", "nightEnd"] }] },
     { tab: "keybinds", section: "keybinds", cards: [
         { title: "Descriptions", keys: ["keybindNotes"] }] },
     { tab: "files", section: "config", cards: [
@@ -198,8 +198,11 @@ var DOCS = {
     // display
     mainMonitor: "Name of the main monitor (empty: the first one).",
     otherMonitors: "What the other monitors get: full, lean (workspaces and clock) or none.",
+    nightMode: "Night light mode: off, on or schedule (active between nightStart and nightEnd).",
     nightWarmth: "Night light colour temperature in kelvin (lower is warmer).",
     nightStrength: "Night light strength in percent.",
+    nightStart: "Time when scheduled night light turns on (24-hour HH:MM).",
+    nightEnd: "Time when scheduled night light turns off (24-hour HH:MM).",
     // window
     advancedOpen: "Tabs whose Advanced fold is left open, comma-separated tab keys."
 };

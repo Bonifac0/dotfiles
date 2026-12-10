@@ -411,9 +411,9 @@ RowLayout {
             Tile {
                 icon: NightLight.on ? 0xF0594 : 0xF05A8
                 label: "Night light"
-                sub: NightLight.on ? "On" : "Off"
+                sub: NightLight.mode === "schedule" ? NightLight.start + "–" + NightLight.end : (NightLight.mode === "on" ? "On" : "Off")
                 active: NightLight.on
-                onClicked: NightLight.toggle()
+                onClicked: NightLight.cycle()
             }
         }
 
