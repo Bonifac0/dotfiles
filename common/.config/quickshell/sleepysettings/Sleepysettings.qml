@@ -195,11 +195,12 @@ FloatingWindow {
     // opens wider than its smallest size; resizable either way, the page and the long lists
     // (keybinds, display) take the extra room
     readonly property int openPageW: 820
+    readonly property int maxOpenH: 960
     implicitWidth: sideW + openPageW + pad * 3
     // the Apply bar comes and goes; the window keeps the height it has with
     // the bar up, and the pages take the room while it is away
     readonly property real fullPageH: page.implicitHeight + applyBar.collapsed
-    implicitHeight: fullPageH + pad * 2
+    implicitHeight: Math.min(maxOpenH, fullPageH + pad * 2)
     minimumSize: Qt.size(sideW + pageW + pad * 3, Math.min(360, fullPageH + pad * 2))
 
     // the bar previews the staged settings only while this window is visible
