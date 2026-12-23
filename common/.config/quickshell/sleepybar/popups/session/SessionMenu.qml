@@ -51,7 +51,7 @@ Scope {
             label: "Log out",
             key: "e",
             icon: 0xF0343,
-            cmd: "uwsm stop",
+            cmd: "hyprctl dispatch 'hl.dsp.exit()'",
             danger: true
         },
         {
