@@ -8,6 +8,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import qs.services
 import qs.sleepybar.popups.calendar
+import qs.sleepybar.popups.clipboard
 import qs.sleepybar.popups.inputshow
 import qs.sleepybar.popups.osd
 import qs.sleepybar.popups.polkit
@@ -79,6 +80,10 @@ ShellRoot {
     // month calendar with khal's events: a big centred panel on the focused monitor, like the session
     // menu (one instance, no bar); opened by the control centre's Calendar tile or the toggle:calendar event
     CalendarPopup {}
+
+    // clipboard history picker with image previews (services/Clipboard.qml); opened by
+    // the sleepyshell:toggle:clipboard event or `qs ipc call sleepybar toggle clipboard`
+    ClipboardPopup {}
 
     // the keybind overlay and the click circles (services/InputShow.qml); drawn only while one is on
     InputShowOverlay {}
